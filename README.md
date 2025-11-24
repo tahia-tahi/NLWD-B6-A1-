@@ -5,9 +5,9 @@ TypeScript শেখার শুরুতেই আমরা দুটি গ�
 interface এবং type।এগুলো দেখতে প্রায় একইরকম হলেও আচরণ ও ব্যবহারের দিক থেকে বেশ কিছু পার্থক্য রয়েছে।
 
 Interface কী?
-TypeScript-এ interface হলো একটি নীলনকশা (Blueprint), যা বলে দেয়—
+TypeScript-এ interface হলো একটি নীলনকশা (Blueprint), যা বলে দেয়
 “একটি অবজেক্ট কী কী প্রপার্টি ধারণ করবে এবং সেগুলোর টাইপ কী হবে।”
-অর্থাৎ interface মূলত object-এর shape নির্ধারণ করে।
+অর্থাৎ interface মূলত object এর shape নির্ধারণ করে।
 
 উদাহরণ: 
 interface User {
@@ -26,7 +26,7 @@ TypeScript-এর type alias হলো একটি বহুমুখী (versa
 উদাহরণ:
 type ID = number | string;
 type Point = { x: number; y: number };
-Type alias interface-এর তুলনায় বেশি flexible, কারণ এটি শুধু object নয়, যেকোনো ধরনের type represent করতে পারে।
+Type alias interface এর তুলনায় বেশি flexible, কারণ এটি শুধু object নয়, যেকোনো ধরনের type represent করতে পারে।
 
 
 
@@ -42,5 +42,44 @@ Type alias interface-এর তুলনায় বেশি flexible, কার�
 | **Function signature লেখার সুবিধা** | করা যায় কিন্তু syntax একটু বড়                        | Function type define করা আরও clean                              |                                        |
 | **React এ ব্যবহার**                 | Object props structure define করতে খুব জনপ্রিয়       | Complex props / utility types এর জন্য বেশি ব্যবহৃত                |                                        |
 
+
+
+<h1>Blog Post 2 : What is the use of the keyof keyword in TypeScript? Provide an example.</h1>
+আমরা যখন TypeScript শিখছি, আমরা দেখতে পাই যে object এর keys ব্যবহার করতে গেলে অনেক সময় ভুল হয়ে যায়। তাই keyof keyword ব্যবহার করা হয়।
+keyof আমাদের বলে দেয়, “এই object-এর কোন কোন property আছে।”
+আমরা তখন এই property গুলোকে type হিসেবে ব্যবহার করতে পারি।
+
+উদাহরণ ১: Interface এর সাথে keyof
+আমরা ধরতে পারি, আমাদের একটি User object আছে:
+interface User {
+  name: string;
+  age: number;
+  role: string;
+}
+এখন আমরা চাই এই object-এর সব keys type হিসেবে বের করতে।
+type UserKeys = keyof User;
+
+
+উদাহরণ ২: Key দিয়ে value access করা
+আমরা একটি function বানাই যা শুধু সঠিক keys ব্যবহার করতে পারবে:
+function getValue(obj: User, key: keyof User) {
+  return obj[key];
+}
+
+const user: User = { name: "Korim", age: 25, role: "admin" };
+console.log(getValue(user, "name")); 
+console.log(getValue(user, "age"));  
+আমরা compile-time-এ নিশ্চিত হলাম যে আমরা সঠিক key ব্যবহার করছি।
+যদি ভুল key দিই, TypeScript তৎক্ষণাৎ error দেখাবে।
+
+উদাহরণ ৩: Generics এর সাথে keyof ব্যবহার
+আমরা চাই function যেন যেকোনো object-এর জন্য কাজ করুক:
+function printValue<T>(obj: T, key: keyof T) {
+  console.log(`${key}: ${obj[key]}`);
+}
+
+printValue(user, "role");
+এখন আমরা যেকোনো object দিয়ে printValue function ব্যবহার করতে পারি।
+TypeScript নিশ্চিত করবে আমরা শুধু সঠিক key ব্যবহার করছি।
 
 
