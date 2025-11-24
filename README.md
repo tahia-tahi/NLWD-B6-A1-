@@ -33,13 +33,13 @@ Type alias interface-এর তুলনায় বেশি flexible, কার�
 | বিষয়                                | Interface                                            | Type                                                              |                                        |
 | ----------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------- |
 | **মূল ব্যবহার**                     | Object shape define করতে                             | Object + Primitive + Union + Tuple সবকিছু define করতে পারে        |                                        |
-| **Declaration merging**             | **হ্যাঁ** — একই নামে একাধিক interface লিখলে merge হয় | **না** — type একবার declare করলে আবার একই নামে declare করা যায় না |                                        |
+| **Declaration merging**             | **হ্যাঁ** একই নামে একাধিক interface লিখলে merge হয় | **না**  type একবার declare করলে আবার একই নামে declare করা যায় না |                                        |
 | **Extends (Inheritance)**           | সহজে extend করা যায়: `interface A extends B {}`      | extend করা যায়, তবে syntax একটু complex: `type A = B & {}`        |                                        |
 | **Implement (Class এর সাথে)**       | Class সহজে implement করতে পারে                       | Class implement করতে পারে, কিন্তু interface বেশি standard         |                                        |
-| **Union / Intersection support**    | Union তৈরি করা যায় না                                | ✔ Union (`                                                        | `) এবং Intersection (`&`) তৈরি করা যায় |
-| **Primitive type define করা**       | নেই                                                  | ✔ প্রিমিটিভ define করা যায় যেমন: `type ID = string                | number`                                |
-| **Mapped types তৈরি করা**           | সীমিত                                                | ✔ শক্তিশালী support (Record, Partial, Readonly etc.)              |                                        |
-| **Function signature লেখার সুবিধা** | করা যায় কিন্তু syntax একটু বড়                        | ✔ Function type define করা আরও clean                              |                                        |
+| **Union / Intersection support**    | Union তৈরি করা যায় না                                | Union (``) এবং Intersection (`&`) তৈরি করা যায়                                                        |  |
+| **Primitive type define করা**       | নেই                                                  |  প্রিমিটিভ define করা যায় যেমন: `type ID = string number`                |                                |
+| **Mapped types তৈরি করা**           | সীমিত                                                | শক্তিশালী support (Record, Partial, Readonly etc.)              |                                        |
+| **Function signature লেখার সুবিধা** | করা যায় কিন্তু syntax একটু বড়                        | Function type define করা আরও clean                              |                                        |
 | **React এ ব্যবহার**                 | Object props structure define করতে খুব জনপ্রিয়       | Complex props / utility types এর জন্য বেশি ব্যবহৃত                |                                        |
 
 
