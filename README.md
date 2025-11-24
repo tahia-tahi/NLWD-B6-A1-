@@ -1,4 +1,4 @@
-Blog Post 1 : What are some differences between interfaces and types in TypeScript?
+<h1>Blog Post 1 : What are some differences between interfaces and types in TypeScript?</h1>
 
 JavaScript-এ আমরা সাধারণত data structure বা object-এর কাঠামো সম্পর্কে কোনও নিশ্চয়তা পাই না। এই সমস্যা দূর করতে এসেছে TypeScript, যা কোডকে আরও নিরাপদ, নির্ভুল, predictable করে তোলে। 
 TypeScript শেখার শুরুতেই আমরা দুটি গুরুত্বপূর্ণ বিষয় দেখতে পাই 
